@@ -135,11 +135,7 @@ function ProjectView() {
                 size="sm"
                 variant="outline"
                 onClick={() =>
-                  window.open(
-                    githubUrl,
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
+                  window.open(githubUrl, "_blank", "noopener,noreferrer")
                 }
                 className="flex items-center gap-2"
               >
@@ -203,30 +199,27 @@ function ProjectView() {
 
         {/* Tech Stack List */}
         {project.techStack.length > 0 && (
-          <Card className="animate-in duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <Layers className="h-5 w-5 text-primary" />
-                Technologies Used
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {project.techStack.map(({ techId, tech, description }) => (
-                  <div key={techId} className="space-y-1 border bg-card/50 p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold">{tech.name}</span>
-                    </div>
-                    {(description || tech.description) && (
-                      <p className="text-xs text-muted-foreground">
-                        {description || tech.description}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <section className="animate-in space-y-4 duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
+            <h3 className="flex items-center gap-2 border-b pb-2 text-sm font-semibold tracking-tight">
+              <Layers className="h-4 w-4 text-primary" />
+              Technologies Used
+            </h3>
+
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {project.techStack.map(({ techId, tech, description }) => (
+                <div key={techId} className="space-y-0.5">
+                  <dt className="text-sm font-medium text-foreground">
+                    {tech.name}
+                  </dt>
+                  {(description || tech.description) && (
+                    <dd className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {description || tech.description}
+                    </dd>
+                  )}
+                </div>
+              ))}
+            </dl>
+          </section>
         )}
 
         {/* Case Study Narrative Sections */}
