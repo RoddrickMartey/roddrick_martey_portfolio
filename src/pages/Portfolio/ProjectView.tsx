@@ -87,6 +87,41 @@ function ProjectView() {
       })
     : null
 
+  const openExternalUrl = (rawUrl?: string | null) => {
+    if (!rawUrl) return
+
+    const trimmed = rawUrl.trim()
+    if (!trimmed) return
+
+    const normalized = /^https?:\/\//i.test(trimmed)
+      ? trimmed
+      : `https://${trimmed}`
+
+    try {
+      const parsed = new URL(normalized)
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return
+
+      const newWindow = window.open(
+        parsed.toString(),
+        "_blank",
+        "noopener,noreferrer"
+      )
+
+      // Fallback if a browser/webview blocks window.open or returns null
+      if (!newWindow) {
+        const link = document.createElement("a")
+        link.href = parsed.toString()
+        link.target = "_blank"
+        link.rel = "noopener noreferrer"
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+      }
+    } catch {
+      // Invalid URL string; ignore safely
+    }
+  }
+
   return (
     <section className="min-h-screen w-full">
       <title>{project.title} | Roddrick Martey Anum</title>
@@ -118,11 +153,13 @@ function ProjectView() {
           <div className="flex w-full flex-wrap justify-end gap-2 sm:w-auto">
             {liveUrl && (
               <Button
+                type="button"
                 size="sm"
                 variant="default"
-                onClick={() =>
-                  window.open(liveUrl, "_blank", "noopener,noreferrer")
-                }
+                onClick={(e) => {
+                  e.stopPropagation()
+                  openExternalUrl(liveUrl)
+                }}
                 className="flex items-center gap-2"
               >
                 <ExternalLink className="h-4 w-4" />
@@ -132,11 +169,13 @@ function ProjectView() {
 
             {githubUrl && (
               <Button
+                type="button"
                 size="sm"
                 variant="outline"
-                onClick={() =>
-                  window.open(githubUrl, "_blank", "noopener,noreferrer")
-                }
+                onClick={(e) => {
+                  e.stopPropagation()
+                  openExternalUrl(githubUrl)
+                }}
                 className="flex items-center gap-2"
               >
                 <Code2 className="h-4 w-4" />
