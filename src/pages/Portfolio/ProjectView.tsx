@@ -6,7 +6,6 @@ import { PublicLoader } from "@/components/PublicLoader"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import {
   ArrowLeft,
   ExternalLink,
@@ -122,6 +121,33 @@ function ProjectView() {
     }
   }
 
+  const caseStudyItems = [
+    {
+      key: "problem",
+      title: "The Problem",
+      content: project.problem,
+      Icon: HelpCircle,
+    },
+    {
+      key: "approach",
+      title: "The Approach",
+      content: project.approach,
+      Icon: Lightbulb,
+    },
+    {
+      key: "challenge",
+      title: "Key Challenge",
+      content: project.challenge,
+      Icon: AlertTriangle,
+    },
+    {
+      key: "outcome",
+      title: "The Outcome",
+      content: project.outcome,
+      Icon: CheckCircle2,
+    },
+  ].filter((item) => Boolean(item.content))
+
   return (
     <section className="min-h-screen w-full">
       <title>{project.title} | Roddrick Martey Anum</title>
@@ -137,14 +163,15 @@ function ProjectView() {
           content={optimizeImage(imageUrl, { width: 1200 })}
         />
       )}
-      <article className="mx-auto min-h-screen w-full max-w-5xl space-y-8 p-4 sm:p-6">
+
+      <article className="mx-auto min-h-screen w-full max-w-5xl space-y-10 px-6 py-10 sm:px-10 sm:py-14 lg:px-12 xl:max-w-6xl xl:px-20">
         {/* Navigation & Action Bar */}
-        <div className="flex animate-in flex-wrap items-center justify-between gap-4 duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
+        <div className="flex animate-in flex-wrap items-center justify-between gap-4 border-b border-border pb-4 duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 px-2"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
@@ -199,55 +226,79 @@ function ProjectView() {
         </div>
 
         {/* Header Info */}
-        <div className="animate-in space-y-4 delay-150 duration-700 fade-in slide-in-from-right-8 motion-reduce:animate-none">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="animate-in space-y-5 delay-150 duration-700 fade-in slide-in-from-right-8 motion-reduce:animate-none">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-2 pr-2">
+              <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+              <span className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+                Case Study
+              </span>
+            </div>
+
             {project.featured && <Badge variant="default">Featured</Badge>}
             <Badge variant={project.published ? "secondary" : "destructive"}>
               {project.published ? "Published" : "Draft"}
             </Badge>
+
             {formattedDate && (
-              <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
+              <span className="ml-auto flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                 <Calendar className="h-3.5 w-3.5" />
                 {formattedDate}
               </span>
             )}
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {project.title}
-          </h1>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            {project.summary}
-          </p>
+          <div className="max-w-3xl space-y-3">
+            <h1 className="text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
+              {project.title}
+            </h1>
+            <p className="text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
+              {project.summary}
+            </p>
+          </div>
         </div>
 
         {/* Cover Image */}
         {imageUrl && (
-          <div className="animate-in overflow-hidden border bg-muted delay-150 duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none">
-            <img
-              src={optimizeImage(imageUrl, { width: 1200 })}
-              alt={`${project.title} preview`}
-              width={1200}
-              height={675}
-              loading="lazy"
-              decoding="async"
-              className="max-h-120 w-full object-cover"
-            />
-          </div>
+          <figure className="animate-in overflow-hidden border border-border bg-card delay-150 duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none">
+            <div className="overflow-hidden bg-muted">
+              <img
+                src={optimizeImage(imageUrl, { width: 1200 })}
+                alt={`${project.title} preview`}
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
+                className="aspect-16/9 max-h-136 w-full object-cover"
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-4 border-t border-border px-4 py-2.5 font-mono text-[11px] text-muted-foreground">
+              <span className="truncate">{project.title}</span>
+              {formattedDate && <span className="shrink-0">{formattedDate}</span>}
+            </figcaption>
+          </figure>
         )}
 
         {/* Tech Stack List */}
         {project.techStack.length > 0 && (
-          <section className="animate-in space-y-4 duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
-            <h3 className="flex items-center gap-2 border-b pb-2 text-sm font-semibold tracking-tight">
-              <Layers className="h-4 w-4 text-primary" />
-              Technologies Used
-            </h3>
+          <section className="animate-in space-y-5 duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
+            <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
+              <h2 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground">
+                <Layers className="h-4 w-4 text-primary" />
+                Technologies Used
+              </h2>
+              <span className="font-mono text-[11px] text-muted-foreground uppercase">
+                {String(project.techStack.length).padStart(2, "0")} Tools
+              </span>
+            </div>
 
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="grid grid-cols-1 gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
               {project.techStack.map(({ techId, tech, description }) => (
-                <div key={techId} className="space-y-0.5">
-                  <dt className="text-sm font-medium text-foreground">
+                <div
+                  key={techId}
+                  className="flex flex-col justify-between gap-1.5 bg-card p-5 transition-colors duration-200 hover:bg-muted/40"
+                >
+                  <dt className="text-sm font-semibold tracking-tight text-foreground">
                     {tech.name}
                   </dt>
                   {(description || tech.description) && (
@@ -262,82 +313,46 @@ function ProjectView() {
         )}
 
         {/* Case Study Narrative Sections */}
-        {(project.problem ||
-          project.approach ||
-          project.challenge ||
-          project.outcome) && (
-          <div className="animate-in space-y-6 duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none">
-            <Separator />
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Case Study Breakdown
-            </h2>
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {project.problem && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base text-destructive">
-                      <HelpCircle className="h-4 w-4" />
-                      The Problem
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
-                      {project.problem}
-                    </p>
-                  </CardContent>
-                </Card>
-              )}
-
-              {project.approach && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base text-blue-500">
-                      <Lightbulb className="h-4 w-4" />
-                      The Approach
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
-                      {project.approach}
-                    </p>
-                  </CardContent>
-                </Card>
-              )}
-
-              {project.challenge && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base text-amber-500">
-                      <AlertTriangle className="h-4 w-4" />
-                      Key Challenge
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
-                      {project.challenge}
-                    </p>
-                  </CardContent>
-                </Card>
-              )}
-
-              {project.outcome && (
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base text-emerald-500">
-                      <CheckCircle2 className="h-4 w-4" />
-                      The Outcome
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
-                      {project.outcome}
-                    </p>
-                  </CardContent>
-                </Card>
-              )}
+        {caseStudyItems.length > 0 && (
+          <section className="animate-in space-y-6 border-t border-border pt-10 duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+                <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+                  Breakdown
+                </p>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Case Study Notes
+              </h2>
             </div>
-          </div>
+
+            <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+              {caseStudyItems.map(({ key, title, content, Icon }, index) => (
+                <Card
+                  key={key}
+                  className="flex h-full flex-col rounded-none border-border bg-card shadow-none"
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between gap-4">
+                      <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground">
+                        <Icon className="h-4 w-4 text-primary" />
+                        {title}
+                      </CardTitle>
+                      <span className="font-mono text-[11px] text-muted-foreground/60">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="flex-1 border-t border-border/60 pt-4">
+                    <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
+                      {content}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
         )}
       </article>
     </section>
