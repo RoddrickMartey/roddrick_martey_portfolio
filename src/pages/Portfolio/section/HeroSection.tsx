@@ -75,7 +75,7 @@ function HeroSection({ data, isLoading, error, refetch }: HeroSectionProps) {
       {/* Overlay to keep foreground content legible over the wallpaper */}
       <div className="absolute inset-0 bg-background/50 dark:bg-background/85" />
 
-      <div className="relative mx-auto flex min-h-svh w-full max-w-7xl items-center px-6 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-10 xl:px-16">
+      <div className="relative mx-auto flex min-h-svh w-full max-w-5xl items-center px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-10 xl:max-w-6xl xl:px-20">
         {shouldShowSkeleton ? (
           <PublicLoader
             message="Bringing the portfolio together..."
@@ -83,9 +83,9 @@ function HeroSection({ data, isLoading, error, refetch }: HeroSectionProps) {
             className="min-h-svh"
           />
         ) : (
-          <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
+          <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-10 xl:gap-12">
             {/* Content */}
-            <div className="order-2 flex w-full max-w-2xl min-w-0 animate-in flex-col items-center text-center duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none max-lg:mx-auto lg:order-1 lg:items-start lg:text-left lg:slide-in-from-left-8">
+            <div className="order-2 flex w-full max-w-xl min-w-0 animate-in flex-col items-center text-center duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none max-lg:mx-auto lg:order-1 lg:items-start lg:text-left lg:slide-in-from-left-8">
               {data?.openToWork && (
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3.5 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur-md sm:mb-5">
                   <span className="relative flex h-2 w-2 shrink-0">
@@ -152,7 +152,7 @@ function HeroSection({ data, isLoading, error, refetch }: HeroSectionProps) {
             </div>
 
             {/* Profile image */}
-            <div className="order-1 flex animate-in justify-center delay-150 duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none lg:order-2 lg:justify-end lg:slide-in-from-right-8">
+            <div className="order-1 flex animate-in justify-center delay-150 duration-700 fade-in slide-in-from-bottom-6 motion-reduce:animate-none lg:order-2 lg:justify-center lg:slide-in-from-right-8">
               <div className={`relative ${PORTRAIT_WIDTH}`}>
                 {/* Offset outline, sitting behind the photo like a picture-frame mat */}
                 <div
