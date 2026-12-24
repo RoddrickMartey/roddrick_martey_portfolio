@@ -8,7 +8,6 @@ import ProjectItem from "@/components/project-item"
 
 type ProjectsPublicSectionProps = {
   projects: PublicHomeProject[]
-
   isLoading: boolean
   error: Error | null
   refetch: () => void
@@ -24,8 +23,8 @@ function ProjectsPublicSection({
 
   if (error && projects.length === 0 && !isLoading) {
     return (
-      <section className="w-full border-t border-border px-6 py-24 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      <section className="w-full border-t border-border px-6 py-20 sm:px-10 sm:py-24 lg:px-12 xl:px-20">
+        <div className="mx-auto max-w-5xl xl:max-w-6xl">
           <PublicError
             title="Projects are taking a moment"
             description="The selected work could not be loaded just now."
@@ -38,24 +37,36 @@ function ProjectsPublicSection({
   }
 
   return (
-    <section className="w-full border-t border-border px-6 py-24 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="animate-in duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
-            <p className="mb-2 text-sm font-medium tracking-[0.18em] text-primary uppercase">
-              Selected work
-            </p>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+    <section className="w-full border-t border-border px-6 py-20 sm:px-10 sm:py-24 lg:px-12 xl:px-20">
+      <div className="mx-auto max-w-5xl xl:max-w-6xl">
+        <div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl animate-in duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
+            <div className="mb-2.5 flex items-center gap-2">
+              <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+              <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+                Selected work
+              </p>
+            </div>
+            <h2 className="text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl">
               Projects I am proud of
             </h2>
           </div>
-          <Link
-            to="/projects"
-            className="inline-flex h-8 animate-in items-center justify-center border border-border bg-background px-2.5 text-xs font-medium transition-colors delay-150 duration-700 fade-in slide-in-from-right-8 hover:bg-muted motion-reduce:animate-none"
-          >
-            View all projects
-            <ArrowUpRight className="ml-2 h-4 w-4" />
-          </Link>
+
+          <div className="flex animate-in items-center gap-4 delay-150 duration-700 fade-in slide-in-from-right-8 motion-reduce:animate-none">
+            {!shouldShowLoading && projects.length > 0 && (
+              <span className="hidden text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase md:inline">
+                {String(projects.length).padStart(2, "0")} Featured
+              </span>
+            )}
+
+            <Link
+              to="/projects"
+              className="group inline-flex h-10 items-center justify-center gap-2 border border-border/80 bg-background/80 px-4 text-xs font-medium tracking-wide text-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none"
+            >
+              <span>View all projects</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
         </div>
 
         {shouldShowLoading ? (
@@ -72,8 +83,17 @@ function ProjectsPublicSection({
           />
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectItem key={project.id} project={project} />
+            {projects.map((project, index) => (
+              <div key={project.id} className="group relative flex flex-col">
+                <div className="mb-2 flex items-center justify-between px-0.5 font-mono text-[11px] text-muted-foreground/70">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span className="h-px flex-1 bg-border/70 mx-3 transition-colors duration-200 group-hover:bg-primary/50" />
+                  <span className="uppercase tracking-widest">Case</span>
+                </div>
+                <div className="flex-1 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+                  <ProjectItem project={project} />
+                </div>
+              </div>
             ))}
           </div>
         )}
