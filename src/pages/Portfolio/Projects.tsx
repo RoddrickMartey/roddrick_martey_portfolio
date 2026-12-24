@@ -4,6 +4,7 @@ import { PublicError } from "@/components/PublicError"
 import { PublicLoader } from "@/components/PublicLoader"
 import ProjectItem from "@/components/project-item"
 import { usePublicProjects } from "@/hooks/usePublic"
+import { optimizeImage } from "@/lib/optimizeImage"
 
 function Projects() {
   const {
@@ -34,13 +35,25 @@ function Projects() {
   const projectCount = projects?.length ?? 0
 
   return (
-    <section className="min-h-screen w-full px-6 py-24 sm:px-10 sm:py-28 lg:px-12 xl:px-20">
+    <section
+      className="relative min-h-screen w-full overflow-hidden bg-cover bg-fixed bg-center bg-no-repeat"
+      style={{
+        backgroundImage: `url('${optimizeImage(
+          "https://res.cloudinary.com/dtehqyxpu/image/upload/v1798110347/projects_image_uaukek.png",
+          { width: 1920 }
+        )}')`,
+      }}
+    >
+      {/* Overlay to keep foreground content legible over the background */}
+      <div className="absolute inset-0 bg-background/60 dark:bg-background/85" />
+
       <title>Projects | Roddrick Martey Anum</title>
       <meta
         name="description"
         content="Explore selected projects, experiments, and digital products by Roddrick Martey Anum."
       />
-      <div className="mx-auto max-w-5xl xl:max-w-6xl">
+
+      <div className="relative mx-auto max-w-5xl px-6 py-24 sm:px-10 sm:py-28 lg:px-12 xl:max-w-6xl xl:px-20">
         <header className="mb-12 flex flex-col gap-4 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl animate-in duration-700 fade-in slide-in-from-left-8 motion-reduce:animate-none">
             <div className="mb-3 flex items-center gap-2">
