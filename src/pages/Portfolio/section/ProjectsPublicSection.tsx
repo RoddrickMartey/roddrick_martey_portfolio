@@ -82,15 +82,18 @@ function ProjectsPublicSection({
             fullScreen={false}
           />
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
-              <div key={project.id} className="group relative flex flex-col">
+              <div
+                key={project.id}
+                className="group relative flex h-full flex-col"
+              >
                 <div className="mb-2 flex items-center justify-between px-0.5 font-mono text-[11px] text-muted-foreground/70">
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span className="h-px flex-1 bg-border/70 mx-3 transition-colors duration-200 group-hover:bg-primary/50" />
-                  <span className="uppercase tracking-widest">Case</span>
+                  <span className="mx-3 h-px flex-1 bg-border/70 transition-colors duration-200 group-hover:bg-primary/50" />
+                  <span className="tracking-widest uppercase">Case</span>
                 </div>
-                <div className="flex-1 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+                <div className="flex flex-1 flex-col transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none [&>*]:flex-1">
                   <ProjectItem project={project} />
                 </div>
               </div>
