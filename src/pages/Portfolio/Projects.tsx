@@ -65,7 +65,7 @@ function Projects() {
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               Projects
             </h1>
-            <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
+            <p className="mt-4 text-base leading-7 sm:text-lg">
               A selection of work, experiments, and products built with care.
             </p>
           </div>
